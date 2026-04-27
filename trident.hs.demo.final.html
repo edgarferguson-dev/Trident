@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trident Home Services — Brooklyn's Service Pros</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --burnt: #2D6A3F; --burnt-light: #358A50; --charcoal-deep: #2e2e2e; --charcoal-dark: #363636; --charcoal-mid: #3e3e3e; --charcoal: #464646; --white: #ffffff; --border: rgba(255,255,255,0.07); }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #3a3a3a; color: #fff; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3.5rem; background: rgba(40,40,40,0.82); backdrop-filter: blur(14px); border-bottom: 0.5px solid rgba(255,255,255,0.07); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark { width: 36px; height: 36px; border-radius: 50%; background: var(--burnt); display: flex; align-items: center; justify-content: center; }
+  .logo-mark svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .logo-text { font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .logo-text span { color: var(--burnt); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 11px; letter-spacing: 0.12em; color: rgba(255,255,255,0.55); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--burnt); }
+  .nav-cta { background: var(--burnt); color: #fff; border: none; padding: 0.6rem 1.6rem; border-radius: 3px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-weight: 500; font-family: 'Inter', sans-serif; }
+  .hero { position: relative; min-height: 100vh; display: grid; grid-template-columns: 55% 45%; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=90'); background-size: cover; background-position: center 55%; z-index: 0; animation: heroZoom 14s ease-out forwards; }
+  @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1.0); } }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(108deg, rgba(40,40,40,0.97) 0%, rgba(50,50,50,0.88) 35%, rgba(40,40,40,0.52) 65%, rgba(35,35,35,0.28) 100%); z-index: 1; }
+  .hero-left { position: relative; z-index: 2; padding: 0 3.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1.4rem; padding-top: 90px; animation: fadeUp 0.9s ease both; }
+  .hero-right { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 0 2.5rem; gap: 1.1rem; padding-top: 80px; animation: fadeUp 0.9s 0.2s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .eyebrow { display: flex; align-items: center; gap: 10px; }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--burnt); }
+  .eyebrow-text { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burnt); font-weight: 500; }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: 62px; font-weight: 400; line-height: 1.04; color: #fff; }
+  .hero-h1 em { color: var(--burnt); font-style: italic; }
+  .rule { width: 52px; height: 2px; background: var(--burnt); border-radius: 1px; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.58); line-height: 1.85; max-width: 360px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 0.85rem; margin-top: 0.5rem; }
+  .btn-p { background: var(--burnt); color: #fff; border: none; padding: 0.85rem 2rem; border-radius: 3px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-weight: 500; font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.15s; }
+  .btn-p:hover { background: var(--burnt-light); transform: translateY(-1px); }
+  .btn-s { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.75); border: 0.5px solid rgba(255,255,255,0.32); padding: 0.85rem 2rem; border-radius: 3px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .info-card { background: rgba(42,42,42,0.92); border: 0.5px solid rgba(255,255,255,0.1); border-top: 1px solid rgba(45,106,63,0.7); border-radius: 6px; padding: 1.5rem; width: 245px; backdrop-filter: blur(16px); }
+  .card-label { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--burnt); margin-bottom: 0.75rem; font-weight: 500; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 1.1rem; line-height: 1.2; }
+  .card-item { display: flex; align-items: center; gap: 9px; padding: 0.45rem 0; border-top: 0.5px solid rgba(255,255,255,0.06); }
+  .card-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--burnt); flex-shrink: 0; }
+  .card-item-text { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.58); }
+  .ai-card { background: rgba(42,42,42,0.94); border: 0.5px solid rgba(45,106,63,0.28); border-top: 1px solid rgba(45,106,63,0.6); border-radius: 6px; padding: 1rem 1.1rem; width: 245px; backdrop-filter: blur(16px); }
+  .ai-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0.65rem; }
+  .ai-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--burnt); animation: pulse 2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+  .ai-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--burnt); font-weight: 500; }
+  .ai-msg { font-size: 12px; color: rgba(255,255,255,0.62); line-height: 1.6; font-style: italic; }
+  .tagline-bar { background: var(--burnt); padding: 1rem 3.5rem; display: flex; justify-content: center; align-items: center; gap: 1.75rem; }
+  .tagline-text { font-size: 11px; letter-spacing: 0.16em; color: #fff; text-transform: uppercase; font-weight: 500; }
+  .tagline-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.6); }
+  .band { position: relative; min-height: 580px; overflow: hidden; display: flex; align-items: center; }
+  .band-overlay { position: absolute; inset: 0; z-index: 1; }
+  .band-content { position: relative; z-index: 2; padding: 4rem 3.5rem; max-width: 560px; }
+  .band-content.align-right { margin-left: auto; text-align: right; }
+  .band-h2 { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 400; line-height: 1.08; color: #fff; margin: 1rem 0 0.75rem; }
+  .band-h2 em { color: var(--burnt); font-style: italic; }
+  .band-sub { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.85; font-weight: 300; margin-bottom: 1.75rem; max-width: 500px; }
+  .band-btns { display: flex; gap: 0.85rem; }
+  .services-section { position: relative; overflow: hidden; padding: 5rem 3.5rem; }
+  .services-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=85'); background-size: cover; background-position: center; z-index: 0; }
+  .services-overlay { position: absolute; inset: 0; background: rgba(42,42,42,0.93); z-index: 1; }
+  .section-inner { position: relative; z-index: 2; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; }
+  .section-heading { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; font-weight: 400; }
+  .section-link { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--burnt); text-decoration: none; border-bottom: 0.5px solid var(--burnt); padding-bottom: 2px; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .scard { background: rgba(48,48,48,0.94); border-radius: 6px; overflow: hidden; border: 0.5px solid rgba(255,255,255,0.07); transition: transform 0.25s, border-color 0.25s; }
+  .scard:hover { transform: translateY(-4px); border-color: rgba(45,106,63,0.4); }
+  .scard-img { height: 150px; background-size: cover; background-position: center; position: relative; }
+  .scard-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(0,0,0,0) 55%); }
+  .scard-img-label { position: absolute; bottom: 0.7rem; left: 0.8rem; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--burnt); background: rgba(0,0,0,0.6); padding: 3px 8px; border-radius: 2px; font-weight: 500; }
+  .scard-body { padding: 1.1rem; }
+  .scard-name { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 0.4rem; }
+  .scard-desc { font-size: 12px; color: rgba(255,255,255,0.58); line-height: 1.65; font-weight: 300; }
+  .about-section { position: relative; overflow: hidden; padding: 5.5rem 3.5rem; }
+  .about-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1607400201515-c2c41c07d307?w=1600&q=85'); background-size: cover; background-position: center 20%; z-index: 0; }
+  .about-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(30,30,30,0.92) 0%, rgba(35,35,35,0.75) 45%, rgba(20,20,20,0.35) 100%); z-index: 1; }
+  .about-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-h2 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; line-height: 1.1; color: #fff; margin: 1rem 0 1.25rem; }
+  .about-h2 em { color: var(--burnt); font-style: italic; }
+  .about-body { font-size: 14px; color: rgba(255,255,255,0.58); line-height: 1.9; font-weight: 300; margin-bottom: 1.25rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-card { background: rgba(42,42,42,0.92); border: 0.5px solid rgba(255,255,255,0.08); border-top: 1px solid rgba(45,106,63,0.5); border-radius: 6px; padding: 1.25rem; backdrop-filter: blur(10px); }
+  .about-card-num { font-family: 'Playfair Display', serif; font-size: 34px; color: var(--burnt); font-weight: 400; margin-bottom: 0.3rem; }
+  .about-card-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .about-card-desc { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 0.5rem; line-height: 1.5; font-weight: 300; }
+  .trust-bar { background: #303030; padding: 2rem 3.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-top: 0.5px solid rgba(255,255,255,0.05); }
+  .trust-item { text-align: center; padding: 0.5rem 0; }
+  .trust-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: var(--burnt); }
+  .trust-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .cta-band { position: relative; overflow: hidden; padding: 6rem 3.5rem; text-align: center; }
+  .cta-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1601984840534-7abef3b4c73e?w=1600&q=85'); background-size: cover; background-position: center 30%; z-index: 0; }
+  .cta-overlay { position: absolute; inset: 0; background: rgba(35,35,35,0.93); z-index: 1; }
+  .cta-inner { position: relative; z-index: 2; max-width: 580px; margin: 0 auto; }
+  .cta-h2 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; line-height: 1.1; color: #fff; margin: 1rem 0 1rem; }
+  .cta-h2 em { color: var(--burnt); font-style: italic; }
+  .cta-sub { font-size: 14px; color: rgba(255,255,255,0.58); line-height: 1.85; font-weight: 300; margin-bottom: 2.25rem; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; }
+  footer { background: #2a2a2a; padding: 2rem 3.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid rgba(255,255,255,0.05); }
+  .footer-logo { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.32); }
+  .footer-logo span { color: var(--burnt); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 11px; color: rgba(255,255,255,0.32); text-decoration: none; letter-spacing: 0.08em; }
+  .footer-copy { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; }
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-44px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(44px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(0.91); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+  .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; } .delay-4 { transition-delay: 0.4s; }
+  .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 300; background: rgba(28,28,28,0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(45,106,63,0.45); padding: 0.85rem 3.5rem; display: flex; justify-content: space-between; align-items: center; transform: translateY(100%); transition: transform 0.4s ease; }
+  .sticky-cta.show { transform: translateY(0); }
+  .sticky-cta-text { font-size: 13px; color: rgba(255,255,255,0.68); }
+  .sticky-cta-text strong { color: #fff; font-weight: 500; }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; } .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; } .hero-left { padding: 0 1.5rem; padding-top: 100px; } .hero-h1 { font-size: 38px; }
+    .hero-right { align-items: center; padding: 1.5rem; } .info-card, .ai-card { width: 100%; }
+    .tagline-bar { padding: 0.85rem 1.25rem; flex-wrap: wrap; }
+    .band { min-height: 420px; } .band-content { padding: 2.5rem 1.5rem; max-width: 100%; } .band-h2 { font-size: 32px; }
+    .services-section { padding: 3rem 1.25rem; } .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about-section { padding: 3rem 1.25rem; } .about-inner { grid-template-columns: 1fr; gap: 2.5rem; } .about-h2 { font-size: 32px; }
+    .trust-bar { padding: 1.5rem 1.25rem; grid-template-columns: 1fr 1fr; }
+    .cta-band { padding: 4rem 1.5rem; } .cta-h2 { font-size: 32px; } .cta-btns { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+    .sticky-cta { padding: 0.75rem 1.25rem; flex-direction: column; gap: 0.6rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V7L12 2z"/></svg></div>
+    <div class="logo-text">TRIDENT <span>HOME SERVICES</span></div>
+  </div>
+  <ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a href="tel:9292955738" style="text-decoration:none;"><button class="nav-cta">Book Now</button></a>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-overlay"></div>
+  <div class="hero-left">
+    <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Brooklyn's Service Pros</div></div>
+    <h1 class="hero-h1">We Show Up.<br><em>Every Time.</em></h1>
+    <div class="rule"></div>
+    <p class="hero-sub">Licensed, insured, and always reachable. From emergency repairs to scheduled jobs — we answer when others don't.</p>
+    <div class="hero-btns">
+      <a href="tel:9292955738" style="text-decoration:none;"><button class="btn-p">Get a Quote</button></a>
+      <button class="btn-s">Our Services</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="info-card">
+      <div class="card-label">Why Trident</div><div class="card-title">Always on call.</div>
+      <div class="card-item"><div class="card-dot"></div><div class="card-item-text">Same-day response</div></div>
+      <div class="card-item"><div class="card-dot"></div><div class="card-item-text">Licensed &amp; insured</div></div>
+      <div class="card-item"><div class="card-dot"></div><div class="card-item-text">Brooklyn-based</div></div>
+      <div class="card-item"><div class="card-dot"></div><div class="card-item-text">No job too small</div></div>
+    </div>
+    <div class="ai-card">
+      <div class="ai-header"><div class="ai-pulse"></div><div class="ai-label">Live AI Response</div></div>
+      <div class="ai-msg">"Hey, caught us on a job — what do you need done?"</div>
+    </div>
+  </div>
+</section>
+<div class="tagline-bar reveal">
+  <div class="tagline-text">Built on Referrals</div><div class="tagline-sep"></div>
+  <div class="tagline-text">Powered by Response</div><div class="tagline-sep"></div>
+  <div class="tagline-text">Always Reachable</div>
+</div>
+<section class="band" style="display:flex;align-items:center;">
+  <div style="background-image:url('https://images.unsplash.com/photo-1632823471565-1ecdf5c6da11?w=1600&q=88');background-position:center 40%;position:absolute;inset:0;background-size:cover;z-index:0;"></div>
+  <div class="band-overlay" style="background:linear-gradient(90deg,rgba(28,28,28,0.97) 0%,rgba(28,28,28,0.88) 38%,rgba(20,20,20,0.45) 58%,rgba(8,8,8,0.08) 100%);"></div>
+  <div style="position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3.5rem;">
+    <div class="band-content reveal-left" style="padding:4rem 0;">
+      <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">How We Work</div></div>
+      <h2 class="band-h2">Every missed call is a<br><em>missed job.</em></h2>
+      <div class="rule" style="margin:1rem 0;"></div>
+      <p class="band-sub">When you're under a car, up on a roof, or knee-deep in a repair — you can't answer. We built a system that answers for you. The customer feels heard. The job gets booked. You keep working.</p>
+      <div class="band-btns"><a href="tel:9292955738" style="text-decoration:none;"><button class="btn-p">See How It Works</button></a></div>
+    </div>
+    <div class="reveal-right" style="display:flex;justify-content:flex-end;align-items:center;">
+      <div style="background:rgba(18,18,18,0.88);border:0.5px solid rgba(255,255,255,0.1);border-top:1px solid rgba(45,106,63,0.7);border-radius:8px;padding:1.75rem;width:280px;backdrop-filter:blur(16px);">
+        <div style="font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#2D6A3F;margin-bottom:0.6rem;font-weight:500;">Speak to Our Virtual Assistant</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;color:#fff;margin-bottom:0.4rem;line-height:1.1;">(929) 295-5738</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:1.25rem;line-height:1.6;">Call now and hear our AI virtual assistant handle your inquiry — live, 24/7.</div>
+        <a href="tel:9292955738" style="text-decoration:none;display:block;margin-top:1.25rem;">
+          <button style="width:100%;background:#2D6A3F;color:#fff;border:none;padding:0.75rem;border-radius:3px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;font-weight:500;font-family:Inter,sans-serif;">Call to Hear Our Virtual Assistant</button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="services-section" id="services">
+  <div class="services-bg"></div><div class="services-overlay"></div>
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div><div class="eyebrow" style="margin-bottom:0.5rem;"><div class="eyebrow-line"></div><div class="eyebrow-text">What We Do</div></div><div class="section-heading">Services built around your schedule</div></div>
+      <a href="#" class="section-link">View all</a>
+    </div>
+    <div class="services-grid">
+      <div class="scard reveal delay-1"><div class="scard-img" style="background-image:url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=85')"><div class="scard-gradient"></div><div class="scard-img-label">On call</div></div><div class="scard-body"><div class="scard-name">Repairs &amp; Maintenance</div><div class="scard-desc">Fast fixes, no runaround. Done right the first time.</div></div></div>
+      <div class="scard reveal delay-2"><div class="scard-img" style="background-image:url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=85')"><div class="scard-gradient"></div><div class="scard-img-label">24/7</div></div><div class="scard-body"><div class="scard-name">Emergency Calls</div><div class="scard-desc">Available when it matters most. We answer.</div></div></div>
+      <div class="scard reveal delay-3"><div class="scard-img" style="background-image:url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=85')"><div class="scard-gradient"></div><div class="scard-img-label">Book now</div></div><div class="scard-body"><div class="scard-name">Scheduled Jobs</div><div class="scard-desc">Book online. We show up on time, every time.</div></div></div>
+      <div class="scard reveal delay-4"><div class="scard-img" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=85')"><div class="scard-gradient"></div><div class="scard-img-label">Trusted</div></div><div class="scard-body"><div class="scard-name">Referral Network</div><div class="scard-desc">Trusted by the community. Built on word of mouth.</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div style="background-image:url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600&q=88');background-position:center 30%;position:absolute;inset:0;background-size:cover;z-index:0;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(28,28,28,0.97) 0%,rgba(28,28,28,0.88) 38%,rgba(20,20,20,0.45) 58%,rgba(8,8,8,0.08) 100%);z-index:1;"></div>
+  <div class="band-content align-right reveal-right">
+    <div class="eyebrow" style="justify-content:flex-end;"><div class="eyebrow-line"></div><div class="eyebrow-text">The Response Promise</div></div>
+    <h2 class="band-h2">They call.<br>We <em>respond.</em></h2>
+    <div class="rule" style="margin:1rem 0 1rem auto;"></div>
+    <p class="band-sub" style="margin-left:auto;">Within 5 minutes of a missed call, your customer gets a text. Within the hour, they're booked. No calls chased. No jobs lost.</p>
+    <div class="band-btns" style="justify-content:flex-end;"><a href="tel:9292955738" style="text-decoration:none;"><button class="btn-p">Get a Quote</button></a></div>
+  </div>
+</section>
+<section class="about-section" id="about">
+  <div class="about-bg"></div><div class="about-overlay"></div>
+  <div class="about-inner">
+    <div class="reveal-left">
+      <div class="eyebrow" style="margin-bottom:0.5rem;"><div class="eyebrow-line"></div><div class="eyebrow-text">About Trident</div></div>
+      <h2 class="about-h2">Brooklyn-built.<br><em>Community first.</em></h2>
+      <div class="rule" style="margin:1rem 0;"></div>
+      <p class="about-body">Trident Home Services was built for the tradespeople and service pros who keep Brooklyn running. We know you're on the job when the phone rings.</p>
+      <p class="about-body">That's why we built a system that works as hard as you do. Automated responses, instant booking, and a presence that makes every customer feel like you picked up on the first ring.</p>
+      <button class="btn-p" style="margin-top:0.5rem;">Learn More</button>
+    </div>
+    <div class="about-grid reveal-right">
+      <div class="about-card reveal-scale delay-1"><div class="about-card-num" data-target="500+">0+</div><div class="about-card-label">Jobs Booked</div><div class="about-card-desc">Through automated response and smart scheduling</div></div>
+      <div class="about-card reveal-scale delay-2"><div class="about-card-num">5 min</div><div class="about-card-label">Response Time</div><div class="about-card-desc">Average time from missed call to customer contact</div></div>
+      <div class="about-card reveal-scale delay-3"><div class="about-card-num" data-target="4.9★">0★</div><div class="about-card-label">Rating</div><div class="about-card-desc">Across all platforms from verified customers</div></div>
+      <div class="about-card reveal-scale delay-4"><div class="about-card-num">24/7</div><div class="about-card-label">Always On</div><div class="about-card-desc">The system works even when you're off the clock</div></div>
+    </div>
+  </div>
+</section>
+<div class="trust-bar">
+  <div class="trust-item reveal delay-1"><div class="trust-num" data-target="500+">0+</div><div class="trust-label">Jobs completed</div></div>
+  <div class="trust-item reveal delay-2"><div class="trust-num">24/7</div><div class="trust-label">Always available</div></div>
+  <div class="trust-item reveal delay-3"><div class="trust-num" data-target="4.9★">0★</div><div class="trust-label">Customer rating</div></div>
+  <div class="trust-item reveal delay-4"><div class="trust-num">5 min</div><div class="trust-label">Avg response time</div></div>
+</div>
+<section class="cta-band" id="contact">
+  <div class="cta-bg"></div><div class="cta-overlay"></div>
+  <div class="cta-inner reveal">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:0.5rem;"><div class="eyebrow-line"></div><div class="eyebrow-text">Get Started</div><div class="eyebrow-line"></div></div>
+    <h2 class="cta-h2">Stop losing jobs<br>to <em>missed calls.</em></h2>
+    <p class="cta-sub">Let's set up your automated response system. One call. Live demo. We show you exactly how it works before you spend a dollar.</p>
+    <div class="cta-btns">
+      <a href="tel:9292955738" style="text-decoration:none;"><button class="btn-p">Book a Free Demo</button></a>
+      <a href="tel:9292955738" style="text-decoration:none;"><button class="btn-s">Call Us Now</button></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">TRIDENT <span>HOME SERVICES</span></div>
+  <div class="footer-links"><a href="#">Services</a><a href="#">About</a><a href="#">Contact</a><a href="#">Book Now</a></div>
+  <div class="footer-copy">Brooklyn, NY &nbsp;|&nbsp; <a href="tel:9292955738" style="color:var(--burnt);text-decoration:none;">(929) 295-5738</a></div>
+</footer>
+<div class="sticky-cta">
+  <div class="sticky-cta-text"><strong>Missed a call today?</strong> Your next job might have just slipped away.</div>
+  <a href="tel:9292955738" style="text-decoration:none;"><button class="btn-p" style="padding:0.6rem 1.4rem;">Book a Free Demo</button></a>
+</div>
+<script>
+  const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
+  const stickyCta = document.querySelector('.sticky-cta');
+  window.addEventListener('scroll', () => { stickyCta.classList.toggle('show', window.scrollY > window.innerHeight * 0.8); });
+  function animateCounter(el) {
+    const target = el.dataset.target; if (!target) return;
+    const numericTarget = parseFloat(target.replace(/[^0-9.]/g, ''));
+    const suffix = target.replace(/[0-9.]/g, ''); const isFloat = target.includes('.');
+    let startTime = null; const duration = 1800;
+    function update(t) { if (!startTime) startTime = t; const p = Math.min((t-startTime)/duration,1); const e2 = 1-Math.pow(1-p,3); el.textContent = (isFloat?(e2*numericTarget).toFixed(1):Math.floor(e2*numericTarget))+suffix; if(p<1) requestAnimationFrame(update); }
+    requestAnimationFrame(update);
+  }
+  const co = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){animateCounter(e.target);co.unobserve(e.target);} }); }, {threshold:0.5});
+  document.querySelectorAll('.trust-num[data-target],.about-card-num[data-target]').forEach(el => co.observe(el));
+</script>
+</body>
+  </html>
